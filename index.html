@@ -220,14 +220,36 @@
     .vid-row::-webkit-scrollbar { height: 4px; }
     .vid-row::-webkit-scrollbar-track { background: var(--border); border-radius: 2px; }
     .vid-row::-webkit-scrollbar-thumb { background: var(--subtle); border-radius: 2px; }
-    .vid-item { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; }
-    .vid-item video {
+    .vid-item { flex-shrink: 0; }
+    .vid-thumb {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
       width: 120px; height: 210px;
-      object-fit: cover; border-radius: 8px;
-      background: #1a0a25;
-      border: 1.5px solid var(--border);
+      background: linear-gradient(160deg, #1a0030 0%, #3d0060 100%);
+      border-radius: 8px;
+      border: 1.5px solid var(--jz-bdr);
+      text-decoration: none;
+      gap: 8px; padding: 12px 8px 36px;
+      position: relative; overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
     }
-    .vid-name { font-size: 10px; color: var(--muted); text-align: center; max-width: 120px; }
+    .vid-thumb.ac-t { border-color: var(--ac-bdr); background: linear-gradient(160deg, #1a0000 0%, #3d0000 100%); }
+    .vid-thumb:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(98,6,116,0.25); }
+    .vid-thumb.ac-t:hover { box-shadow: 0 8px 24px rgba(196,31,31,0.25); }
+    .vid-play { font-size: 32px; line-height: 1; }
+    .vid-thumb-lbl {
+      font-size: 9px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.8px; color: rgba(255,255,255,0.5);
+      text-align: center; line-height: 1.4;
+    }
+    .vid-btn {
+      position: absolute; bottom: 10px;
+      font-size: 10px; font-weight: 700;
+      color: var(--lime);
+      background: rgba(206,239,28,0.12);
+      border: 1px solid rgba(206,239,28,0.35);
+      border-radius: 20px; padding: 4px 11px;
+      font-family: 'Lexend Deca', sans-serif;
+    }
 
     /* ── SKILLS ── */
     .skills { max-width: 1200px; margin: 0 auto; padding: 36px 28px; border-top: 1px solid var(--border); }
@@ -371,16 +393,25 @@
       <div class="vid-lbl">Criativos utilizados</div>
       <div class="vid-row">
         <div class="vid-item">
-          <video controls muted playsinline><source src="videos/ad-zona-de-danca-1.mp4" type="video/mp4"></video>
-          <span class="vid-name">Ad Zona de Dança 1</span>
+          <a class="vid-thumb" href="https://drive.google.com/file/d/121M2IKdlgJfCmlNlY4stMQr6SF79atmP/view?usp=sharing" target="_blank" rel="noopener">
+            <div class="vid-play">▶</div>
+            <span class="vid-thumb-lbl">Ad Zona de Dança 1</span>
+            <span class="vid-btn">Ver criativo</span>
+          </a>
         </div>
         <div class="vid-item">
-          <video controls muted playsinline><source src="videos/ad-zona-de-danca-2.mp4" type="video/mp4"></video>
-          <span class="vid-name">Ad Zona de Dança 2</span>
+          <a class="vid-thumb" href="https://drive.google.com/file/d/13QVORK2tsMF6COdQwT7eoX5hdnWKbvv3/view?usp=sharing" target="_blank" rel="noopener">
+            <div class="vid-play">▶</div>
+            <span class="vid-thumb-lbl">Ad Zona de Dança 2</span>
+            <span class="vid-btn">Ver criativo</span>
+          </a>
         </div>
         <div class="vid-item">
-          <video controls muted playsinline><source src="videos/ad-zona-de-danca-3.mp4" type="video/mp4"></video>
-          <span class="vid-name">Ad Zona de Dança 3</span>
+          <a class="vid-thumb" href="https://drive.google.com/file/d/1kTT6TZ6FSnciBQbeOJ5-6mLMjciIr80K/view?usp=sharing" target="_blank" rel="noopener">
+            <div class="vid-play">▶</div>
+            <span class="vid-thumb-lbl">Ad Zona de Dança 3</span>
+            <span class="vid-btn">Ver criativo</span>
+          </a>
         </div>
       </div>
     </div>
@@ -447,12 +478,18 @@
       <div class="vid-lbl">Criativos utilizados</div>
       <div class="vid-row">
         <div class="vid-item">
-          <video controls muted playsinline><source src="videos/ad-porto-e-gaia-1.mp4" type="video/mp4"></video>
-          <span class="vid-name">Ad Porto e Gaia 1</span>
+          <a class="vid-thumb" href="https://drive.google.com/file/d/13zbZzJI-UTo_Mfv2dnUPakHDLt4VxMd-/view?usp=sharing" target="_blank" rel="noopener">
+            <div class="vid-play">▶</div>
+            <span class="vid-thumb-lbl">Ad Porto e Gaia 1</span>
+            <span class="vid-btn">Ver criativo</span>
+          </a>
         </div>
         <div class="vid-item">
-          <video controls muted playsinline><source src="videos/ad-porto-e-gaia-2.mp4" type="video/mp4"></video>
-          <span class="vid-name">Ad Porto e Gaia 2</span>
+          <a class="vid-thumb" href="https://drive.google.com/file/d/1YwoCDWvK9DrHStRga1ZyDwStfH1vxhyp/view?usp=sharing" target="_blank" rel="noopener">
+            <div class="vid-play">▶</div>
+            <span class="vid-thumb-lbl">Ad Porto e Gaia 2</span>
+            <span class="vid-btn">Ver criativo</span>
+          </a>
         </div>
       </div>
     </div>
@@ -528,12 +565,18 @@
       <div class="vid-lbl">Criativos utilizados</div>
       <div class="vid-row">
         <div class="vid-item">
-          <video controls muted playsinline><source src="videos/alc-colinas-1.mp4" type="video/mp4"></video>
-          <span class="vid-name">ALC Colinas 1</span>
+          <a class="vid-thumb ac-t" href="https://drive.google.com/file/d/1MO2M49lB1-FeTRD3D8BdVv3qvCSVNB6z/view?usp=sharing" target="_blank" rel="noopener">
+            <div class="vid-play">▶</div>
+            <span class="vid-thumb-lbl">ALC Colinas 1</span>
+            <span class="vid-btn">Ver criativo</span>
+          </a>
         </div>
         <div class="vid-item">
-          <video controls muted playsinline><source src="videos/alc-colinas-2.mp4" type="video/mp4"></video>
-          <span class="vid-name">ALC Colinas 2</span>
+          <a class="vid-thumb ac-t" href="https://drive.google.com/file/d/1ttkEfT6O4_p3Qyukl7ahG4ydFgY6RXAH/view?usp=sharing" target="_blank" rel="noopener">
+            <div class="vid-play">▶</div>
+            <span class="vid-thumb-lbl">ALC Colinas 2</span>
+            <span class="vid-btn">Ver criativo</span>
+          </a>
         </div>
       </div>
     </div>
@@ -590,12 +633,18 @@
       <div class="vid-lbl">Criativos utilizados</div>
       <div class="vid-row">
         <div class="vid-item">
-          <video controls muted playsinline><source src="videos/alc-santos-1.mp4" type="video/mp4"></video>
-          <span class="vid-name">ALC Santos 1</span>
+          <a class="vid-thumb ac-t" href="https://drive.google.com/file/d/1u20kmDCqSD3ZMELKSXqnuixgdRlFr0W2/view?usp=sharing" target="_blank" rel="noopener">
+            <div class="vid-play">▶</div>
+            <span class="vid-thumb-lbl">ALC Santos 1</span>
+            <span class="vid-btn">Ver criativo</span>
+          </a>
         </div>
         <div class="vid-item">
-          <video controls muted playsinline><source src="videos/alc-santos-2.mp4" type="video/mp4"></video>
-          <span class="vid-name">ALC Santos 2</span>
+          <a class="vid-thumb ac-t" href="https://drive.google.com/file/d/1EdlxRqlRTOiXgsRihCReGJsXEiBD1KzE/view?usp=sharing" target="_blank" rel="noopener">
+            <div class="vid-play">▶</div>
+            <span class="vid-thumb-lbl">ALC Santos 2</span>
+            <span class="vid-btn">Ver criativo</span>
+          </a>
         </div>
       </div>
     </div>
@@ -652,8 +701,11 @@
       <div class="vid-lbl">Criativos utilizados</div>
       <div class="vid-row">
         <div class="vid-item">
-          <video controls muted playsinline><source src="videos/alc-estadio-da-luz.mp4" type="video/mp4"></video>
-          <span class="vid-name">ALC Estádio da Luz</span>
+          <a class="vid-thumb ac-t" href="https://drive.google.com/file/d/1HWDQdP6n8OfeY7Mmxzf1-ueOYbPqCYqL/view?usp=sharing" target="_blank" rel="noopener">
+            <div class="vid-play">▶</div>
+            <span class="vid-thumb-lbl">ALC Estádio da Luz</span>
+            <span class="vid-btn">Ver criativo</span>
+          </a>
         </div>
       </div>
     </div>
