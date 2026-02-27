@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meta Ads — Jazzy &amp; Academia ALC 2024 | Portfólio Laís Lima</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #f6f2fb;
+      --white:   #ffffff;
+      --border:  #e8e0f0;
+      --text:    #1a0a25;
+      --muted:   #6b7280;
+      --subtle:  #d1c4e0;
+      --jz:      #620674;
+      --jz-bg:   rgba(98,6,116,0.06);
+      --jz-bdr:  rgba(98,6,116,0.22);
+      --ac:      #c41f1f;
+      --ac-bg:   rgba(196,31,31,0.06);
+      --ac-bdr:  rgba(196,31,31,0.22);
+      --green:   #16a34a;
+      --amber:   #f97316;
+      --lime:    #ceef1c;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Lexend Deca', sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* ── DISCLAIMER ── */
+    .disclaimer {
+      background: var(--jz-bg);
+      border-left: 3px solid var(--jz);
+      padding: 10px 24px;
+      font-size: 12px;
+      color: #4a1060;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .disclaimer strong { color: var(--jz); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(140deg, #1a0030 0%, #2d0050 50%, #140020 100%);
+      padding: 48px 40px 42px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::after {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(206,239,28,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-eye {
+      font-size: 10px; font-weight: 700; letter-spacing: 2.5px;
+      text-transform: uppercase; color: var(--lime); opacity: 0.85;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(24px, 5vw, 38px);
+      font-weight: 900; letter-spacing: -1px;
+      color: #fff; margin-bottom: 10px; line-height: 1.1;
+    }
+    .hero h1 span { color: var(--lime); }
+    .hero-sub { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 32px; font-weight: 300; }
+    .hero-stats { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hstat {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px; padding: 14px 22px;
+    }
+    .hstat-v { font-size: clamp(18px, 3vw, 24px); font-weight: 800; letter-spacing: -0.5px; line-height: 1; color: #fff; }
+    .hstat-v.lime { color: var(--lime); }
+    .hstat-l { font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.4); margin-top: 5px; }
+
+    /* ── ROAS NOTE ── */
+    .roas-note {
+      font-size: 10px; color: rgba(255,255,255,0.35);
+      margin-top: 14px; font-weight: 300; font-style: italic;
+    }
+
+    /* ── LAYOUT ── */
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 36px 28px; }
+    @media (max-width: 600px) { .wrap { padding: 20px 14px; } }
+
+    /* ── BRAND HEADER ── */
+    .brand-hdr {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 14px;
+      padding: 20px 0 16px;
+      border-bottom: 2.5px solid;
+      margin-bottom: 20px;
+    }
+    .brand-hdr.jz { border-color: var(--jz); }
+    .brand-hdr.ac { border-color: var(--ac); }
+    .brand-hdr-left { display: flex; align-items: center; gap: 12px; }
+    .brand-icon { font-size: 28px; }
+    .brand-name { font-size: 20px; font-weight: 800; }
+    .brand-name.jz { color: var(--jz); }
+    .brand-name.ac { color: var(--ac); }
+    .brand-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+    .brand-totals { display: flex; gap: 22px; flex-wrap: wrap; }
+    .bstat { text-align: right; }
+    .bstat-v { font-size: 18px; font-weight: 800; }
+    .bstat-v.jz  { color: var(--jz); }
+    .bstat-v.ac  { color: var(--ac); }
+    .bstat-v.g   { color: var(--green); }
+    .bstat-v.o   { color: var(--amber); }
+    .bstat-l { font-size: 9px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--muted); }
+
+    /* ── SUB-HEADER ── */
+    .sub-hdr {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px;
+      background: var(--jz-bg);
+      border: 1px solid var(--jz-bdr);
+      border-radius: 10px;
+      padding: 12px 18px;
+      margin-bottom: 14px;
+      margin-top: 24px;
+    }
+    .sub-hdr-name { font-size: 13px; font-weight: 700; color: var(--jz); display: flex; align-items: center; gap: 7px; }
+    .sub-hdr-stats { display: flex; gap: 18px; flex-wrap: wrap; }
+    .sub-stat { font-size: 11px; }
+    .sub-stat strong { font-weight: 700; }
+    .sub-stat.g strong { color: var(--green); }
+
+    /* ── CAMPAIGN CARD ── */
+    .ccard {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.05);
+    }
+    .ccard.star  { border-color: var(--jz-bdr); box-shadow: 0 2px 20px rgba(98,6,116,0.09); }
+    .ccard.jz-c  { border-left: 3px solid var(--jz); }
+    .ccard.ac-c  { border-left: 3px solid var(--ac); }
+
+    .ccard-hd {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .ccard-title { font-size: 15px; font-weight: 700; flex: 1; min-width: 140px; }
+    .badge {
+      display: inline-flex; align-items: center;
+      padding: 3px 9px; border-radius: 20px;
+      font-size: 10px; font-weight: 700; white-space: nowrap;
+    }
+    .b-star  { background: linear-gradient(135deg,#6b2100,#b45309,#d97706); color: #fef3c7; }
+    .b-green { background: rgba(22,163,74,.1); color: #16a34a; border: 1px solid rgba(22,163,74,.25); }
+    .b-amber { background: rgba(249,115,22,.1); color: #f97316; border: 1px solid rgba(249,115,22,.25); }
+    .b-jz    { background: var(--jz-bg); color: var(--jz); border: 1px solid var(--jz-bdr); }
+    .b-ac    { background: var(--ac-bg); color: var(--ac); border: 1px solid var(--ac-bdr); }
+
+    .ccard-tag { font-size: 11px; color: var(--muted); padding: 0 20px 10px; }
+
+    /* ── METRICS (5 colunas) ── */
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 700px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 380px) { .metrics { grid-template-columns: 1fr; } }
+
+    .metric { padding: 14px 16px; border-right: 1px solid var(--border); }
+    .metric:last-child { border-right: none; }
+    .m-lbl  { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 4px; }
+    .m-val  { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; line-height: 1.1; }
+    .m-sub  { font-size: 10px; color: var(--muted); margin-top: 3px; }
+    .m-bar  { margin-top: 6px; height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+    .m-fill { height: 100%; border-radius: 2px; }
+    .m-note { font-size: 9px; color: var(--muted); margin-top: 3px; }
+
+    .mv-jz { color: var(--jz); }
+    .mv-ac { color: var(--ac); }
+    .mv-g  { color: var(--green); }
+    .mv-o  { color: var(--amber); }
+    .mv-hl { color: #0e7a38; font-size: 22px; } /* ROAS highlight */
+
+    /* ── ACHIEVEMENTS (full width, 2 colunas) ── */
+    .ach-section { padding: 16px 20px; border-bottom: 1px solid var(--border); }
+    .ach-title { font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 10px; }
+    .ach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 24px; }
+    @media (max-width: 600px) { .ach-grid { grid-template-columns: 1fr; } }
+    .ach-item { display: flex; gap: 6px; font-size: 11px; line-height: 1.55; padding: 3px 0; }
+    .ach-ic   { flex-shrink: 0; font-size: 10px; margin-top: 2px; width: 13px; }
+    .ach-text { color: #4a3060; }
+    .ach-text strong { color: var(--text); font-weight: 700; }
+
+    /* ── VIDEOS ── */
+    .videos { padding: 14px 20px; background: #faf7fd; }
+    .vid-lbl {
+      font-size: 9px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 1.2px; color: var(--muted); margin-bottom: 10px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .vid-lbl::after { content:''; flex:1; height:1px; background:var(--border); }
+    .vid-row {
+      display: flex; gap: 10px;
+      overflow-x: auto; padding-bottom: 6px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .vid-row::-webkit-scrollbar { height: 4px; }
+    .vid-row::-webkit-scrollbar-track { background: var(--border); border-radius: 2px; }
+    .vid-row::-webkit-scrollbar-thumb { background: var(--subtle); border-radius: 2px; }
+    .vid-item { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+    .vid-item video {
+      width: 120px; height: 210px;
+      object-fit: cover; border-radius: 8px;
+      background: #1a0a25;
+      border: 1.5px solid var(--border);
+    }
+    .vid-name { font-size: 10px; color: var(--muted); text-align: center; max-width: 120px; }
+
+    /* ── SKILLS ── */
+    .skills { max-width: 1200px; margin: 0 auto; padding: 36px 28px; border-top: 1px solid var(--border); }
+    .skills h2 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+    .skills-sub { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 8px; }
+    @media (max-width: 700px) { .skills-grid { grid-template-columns: repeat(2,1fr); } }
+    .skill { background: var(--white); border: 1px solid var(--border); border-radius: 8px; padding: 11px 13px; }
+    .skill-t { font-size: 11px; font-weight: 700; margin-bottom: 2px; }
+    .skill-s { font-size: 10px; color: var(--muted); }
+
+    /* ── CTA ── */
+    .cta-wrap {
+      text-align: center;
+      padding: 44px 28px 48px;
+      background: linear-gradient(160deg, #1a0030 0%, #2d0050 100%);
+    }
+    .cta-wrap p { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 20px; font-weight: 300; }
+    .cta-btn {
+      display: inline-block;
+      background: var(--lime);
+      color: #1a0030;
+      font-family: 'Lexend Deca', sans-serif;
+      font-size: 15px; font-weight: 800;
+      padding: 16px 40px; border-radius: 50px;
+      text-decoration: none; letter-spacing: 0.3px;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(206,239,28,0.35); background: #d8fa22; }
+
+    /* ── FOOTER ── */
+    .footer {
+      padding: 18px 28px; background: var(--white);
+      border-top: 1px solid var(--border);
+      font-size: 11px; color: var(--muted);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+    .footer-note { font-size: 10px; color: #9ca3af; max-width: 520px; line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer">
+  <span>&#8505;&#65039;</span>
+  <span>Este dashboard apresenta um <strong>recorte de exemplo</strong> com dados reais partilhados com autorização, para fins de portfólio. Alguns dados foram omitidos para salvaguardar a confidencialidade do cliente.</span>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-eye">&#128202; Portfólio · Meta Ads Manager · 2024</div>
+  <h1>Jazzy &amp; Academia ALC<br><span>— Gestão Meta Ads</span></h1>
+  <p class="hero-sub">Lead generation · Maio–Dezembro 2024 · Lisboa, Porto e Gaia · 2 clientes · 5 clusters de campanha</p>
+  <div class="hero-stats">
+    <div class="hstat"><div class="hstat-v lime">3.119</div><div class="hstat-l">Leads Gerados</div></div>
+    <div class="hstat"><div class="hstat-v">€8.456</div><div class="hstat-l">Total Investido</div></div>
+    <div class="hstat"><div class="hstat-v lime">€2,71</div><div class="hstat-l">CPL Médio Global</div></div>
+    <div class="hstat"><div class="hstat-v lime">21,4×</div><div class="hstat-l">ROAS Estimado Global</div></div>
+    <div class="hstat"><div class="hstat-v">8 meses</div><div class="hstat-l">Gestão Contínua</div></div>
+  </div>
+  <p class="roas-note">* ROAS estimado: Leads × ticket médio (€55 Jazzy / €65 Academia) ÷ Investimento</p>
+</header>
+
+<!-- ══ JAZZY ══ -->
+<div class="wrap">
+  <div class="brand-hdr jz">
+    <div class="brand-hdr-left">
+      <div class="brand-icon">&#127917;</div>
+      <div>
+        <div class="brand-name jz">Jazzy — Escolas de Dança</div>
+        <div class="brand-sub">Lead generation para aulas gratuitas · Lisboa e Norte de Portugal</div>
+      </div>
+    </div>
+    <div class="brand-totals">
+      <div class="bstat"><div class="bstat-v jz">2.158</div><div class="bstat-l">Leads Totais</div></div>
+      <div class="bstat"><div class="bstat-v jz">€4.477</div><div class="bstat-l">Investido</div></div>
+      <div class="bstat"><div class="bstat-v g">€2,07</div><div class="bstat-l">CPL Médio</div></div>
+      <div class="bstat"><div class="bstat-v g">26,5×</div><div class="bstat-l">ROAS Estimado</div></div>
+    </div>
+  </div>
+
+  <!-- SUB: LISBOA -->
+  <div class="sub-hdr">
+    <div class="sub-hdr-name">&#128205; AD Geral Escolas Lisboa</div>
+    <div class="sub-hdr-stats">
+      <div class="sub-stat"><strong>1.423</strong> leads</div>
+      <div class="sub-stat"><strong>€2.504</strong> investidos</div>
+      <div class="sub-stat g"><strong>€1,76</strong> CPL médio</div>
+      <div class="sub-stat g"><strong>31,3×</strong> ROAS est.</div>
+    </div>
+  </div>
+
+  <!-- CARD LISBOA (sem título) -->
+  <div class="ccard star">
+    <div class="ccard-hd">
+      <span class="badge b-star">&#11088; Melhor Campanha do Portfolio</span>
+      <span class="badge b-green">CPL 50% abaixo benchmark</span>
+      <span class="badge b-jz">8 meses contínuos</span>
+    </div>
+    <p class="ccard-tag">Offsite Conversions (Meta Pixel) · Experimentar aulas gratuitas · Lisboa · 4 fases de campanha</p>
+    <div class="metrics">
+      <div class="metric">
+        <div class="m-lbl">Leads Gerados</div>
+        <div class="m-val mv-jz">1.423</div>
+        <div class="m-sub">leads qualificados</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">Investimento Total</div>
+        <div class="m-val">€2.504</div>
+        <div class="m-sub">4 fases</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">CPL Médio</div>
+        <div class="m-val mv-g">€1,76</div>
+        <div class="m-bar"><div class="m-fill" style="width:50%;background:var(--green)"></div></div>
+        <div class="m-note">Benchmark: €3,50 · &#8209;50%</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">ROAS Estimado *</div>
+        <div class="m-val mv-hl">31,3×</div>
+        <div class="m-sub">ticket médio €55</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">Alcance / Impressões</div>
+        <div class="m-val">404K</div>
+        <div class="m-sub">977K impressões</div>
+      </div>
+    </div>
+    <div class="ach-section">
+      <div class="ach-title">&#127942; Resultados-chave</div>
+      <div class="ach-grid">
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text"><strong>1.423 leads</strong> — maior volume do portfolio inteiro</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text">Budget escalado <strong>9,5× (€149→€1.424)</strong> com CPL estável — domínio do algoritmo</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text">CPL de arranque <strong>€1,22</strong> — targeting e copy calibrados à primeira fase</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text"><strong>977K impressões</strong> · <strong>12.313 cliques</strong> acumulados em 8 meses</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text">Frequência controlada — refresh de criativos evitou saturação de audiência</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text">Receita estimada <strong>€78.265</strong> gerada com €2.504 investidos (ROAS 31,3×)</span></div>
+      </div>
+    </div>
+    <div class="videos">
+      <div class="vid-lbl">Criativos utilizados</div>
+      <div class="vid-row">
+        <div class="vid-item">
+          <video controls muted playsinline><source src="videos/ad-zona-de-danca-1.mp4" type="video/mp4"></video>
+          <span class="vid-name">Ad Zona de Dança 1</span>
+        </div>
+        <div class="vid-item">
+          <video controls muted playsinline><source src="videos/ad-zona-de-danca-2.mp4" type="video/mp4"></video>
+          <span class="vid-name">Ad Zona de Dança 2</span>
+        </div>
+        <div class="vid-item">
+          <video controls muted playsinline><source src="videos/ad-zona-de-danca-3.mp4" type="video/mp4"></video>
+          <span class="vid-name">Ad Zona de Dança 3</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUB: NORTE -->
+  <div class="sub-hdr">
+    <div class="sub-hdr-name">&#128205; AD Geral Escolas Norte</div>
+    <div class="sub-hdr-stats">
+      <div class="sub-stat"><strong>735</strong> leads</div>
+      <div class="sub-stat"><strong>€1.973</strong> investidos</div>
+      <div class="sub-stat g"><strong>€2,68</strong> CPL médio</div>
+      <div class="sub-stat g"><strong>20,5×</strong> ROAS est.</div>
+    </div>
+  </div>
+
+  <!-- CARD NORTE (sem título) -->
+  <div class="ccard jz-c">
+    <div class="ccard-hd">
+      <span class="badge b-green">CPL melhorou 38% ao longo de 6 campanhas</span>
+      <span class="badge b-jz">Porto e Gaia · Mai–Dez 2024</span>
+    </div>
+    <p class="ccard-tag">Offsite Conversions · Experimentar aulas gratuitas · Porto e Vila Nova de Gaia · Gestão Mai–Dez 2024</p>
+    <div class="metrics">
+      <div class="metric">
+        <div class="m-lbl">Leads Gerados</div>
+        <div class="m-val mv-jz">735</div>
+        <div class="m-sub">6 fases mensais</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">Investimento Total</div>
+        <div class="m-val">€1.973</div>
+        <div class="m-sub">gestão contínua</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">CPL Médio</div>
+        <div class="m-val mv-g">€2,68</div>
+        <div class="m-bar"><div class="m-fill" style="width:76%;background:var(--green)"></div></div>
+        <div class="m-note">Benchmark: €3,50 · &#8209;23%</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">ROAS Estimado *</div>
+        <div class="m-val mv-hl">20,5×</div>
+        <div class="m-sub">ticket médio €55</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">Alcance / Impressões</div>
+        <div class="m-val">300K</div>
+        <div class="m-sub">707K impressões</div>
+      </div>
+    </div>
+    <div class="ach-section">
+      <div class="ach-title">&#127942; Resultados-chave</div>
+      <div class="ach-grid">
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text"><strong>735 leads</strong> em 6 campanhas mensais consecutivas — gestão de conta a longo prazo</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text">CPL otimizado de <strong>€3,74→€2,31</strong> — melhoria de <strong>38%</strong> em 5 meses</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text">Pico em Setembro: <strong>248 leads a €2,31 CPL</strong> — melhor mês do Porto</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text"><strong>707K impressões</strong> · <strong>7.770 cliques</strong> em audiência geográfica limitada</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text">Otimização mensal constante — audiência pequena sem saturação durante 8 meses</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text">Receita estimada <strong>€40.425</strong> gerada com €1.973 investidos (ROAS 20,5×)</span></div>
+      </div>
+    </div>
+    <div class="videos">
+      <div class="vid-lbl">Criativos utilizados</div>
+      <div class="vid-row">
+        <div class="vid-item">
+          <video controls muted playsinline><source src="videos/ad-porto-e-gaia-1.mp4" type="video/mp4"></video>
+          <span class="vid-name">Ad Porto e Gaia 1</span>
+        </div>
+        <div class="vid-item">
+          <video controls muted playsinline><source src="videos/ad-porto-e-gaia-2.mp4" type="video/mp4"></video>
+          <span class="vid-name">Ad Porto e Gaia 2</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ACADEMIA ══ -->
+<div class="wrap">
+  <div class="brand-hdr ac">
+    <div class="brand-hdr-left">
+      <div class="brand-icon">&#127947;</div>
+      <div>
+        <div class="brand-name ac">Academia ALC — Fitness</div>
+        <div class="brand-sub">ALC Colinas · ALC Santos · ALC Estádio da Luz · Experimenta 3 dias grátis</div>
+      </div>
+    </div>
+    <div class="brand-totals">
+      <div class="bstat"><div class="bstat-v ac">961</div><div class="bstat-l">Leads Totais</div></div>
+      <div class="bstat"><div class="bstat-v ac">€3.979</div><div class="bstat-l">Investido</div></div>
+      <div class="bstat"><div class="bstat-v o">€4,14</div><div class="bstat-l">CPL Médio</div></div>
+      <div class="bstat"><div class="bstat-v g">15,7×</div><div class="bstat-l">ROAS Estimado</div></div>
+    </div>
+  </div>
+
+  <!-- ALC COLINAS -->
+  <div class="ccard ac-c">
+    <div class="ccard-hd">
+      <div class="ccard-title">&#127968; Academia ALC — Colinas</div>
+      <span class="badge b-ac">Melhor performer Academia</span>
+      <span class="badge b-green">CPL 51% abaixo benchmark fitness</span>
+    </div>
+    <p class="ccard-tag">3 dias grátis · Offsite Conversions · Colinas do Cruzeiro, Odivelas · 5 fases Abr–Dez 2024</p>
+    <div class="metrics">
+      <div class="metric">
+        <div class="m-lbl">Leads Gerados</div>
+        <div class="m-val mv-ac">449</div>
+        <div class="m-sub">5 fases</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">Investimento Total</div>
+        <div class="m-val">€1.311</div>
+        <div class="m-sub">Abr–Dez 2024</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">CPL Médio</div>
+        <div class="m-val mv-g">€2,92</div>
+        <div class="m-bar"><div class="m-fill" style="width:48%;background:var(--green)"></div></div>
+        <div class="m-note">Benchmark: €6,00 · &#8209;51%</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">ROAS Estimado *</div>
+        <div class="m-val mv-hl">22,3×</div>
+        <div class="m-sub">ticket médio €65</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">Alcance / Impressões</div>
+        <div class="m-val">99K</div>
+        <div class="m-sub">318K impressões</div>
+      </div>
+    </div>
+    <div class="ach-section">
+      <div class="ach-title">&#127942; Resultados-chave</div>
+      <div class="ach-grid">
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text"><strong>449 leads</strong> — maior volume e melhor CPL do cluster Academia</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text">CPL de <strong>€2,92 — 51% abaixo</strong> do benchmark fitness em Portugal (€6,00)</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text">Budget escalado <strong>47× (€18→€861)</strong> em 5 meses com CPL estável</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text">CPL de arranque <strong>€1,40 em Abril</strong> — copy e targeting corretos desde a 1.ª fase</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text"><strong>318K impressões</strong> · <strong>4.354 cliques</strong> em 5 fases consecutivas</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text">Receita estimada <strong>€29.185</strong> gerada com €1.311 investidos (ROAS 22,3×)</span></div>
+      </div>
+    </div>
+    <div class="videos">
+      <div class="vid-lbl">Criativos utilizados</div>
+      <div class="vid-row">
+        <div class="vid-item">
+          <video controls muted playsinline><source src="videos/alc-colinas-1.mp4" type="video/mp4"></video>
+          <span class="vid-name">ALC Colinas 1</span>
+        </div>
+        <div class="vid-item">
+          <video controls muted playsinline><source src="videos/alc-colinas-2.mp4" type="video/mp4"></video>
+          <span class="vid-name">ALC Colinas 2</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALC SANTOS -->
+  <div class="ccard ac-c">
+    <div class="ccard-hd">
+      <div class="ccard-title">&#127968; Academia ALC — Santos</div>
+      <span class="badge b-amber">Mercado Competitivo Lisboa</span>
+      <span class="badge b-green">13% abaixo benchmark fitness</span>
+    </div>
+    <p class="ccard-tag">3 dias grátis · Offsite Conversions · Santos, Lisboa · 4 fases Mai–Dez 2024</p>
+    <div class="metrics">
+      <div class="metric">
+        <div class="m-lbl">Leads Gerados</div>
+        <div class="m-val mv-ac">235</div>
+        <div class="m-sub">4 fases</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">Investimento Total</div>
+        <div class="m-val">€1.230</div>
+        <div class="m-sub">Mai–Dez 2024</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">CPL Médio</div>
+        <div class="m-val mv-o">€5,24</div>
+        <div class="m-bar"><div class="m-fill" style="width:87%;background:var(--amber)"></div></div>
+        <div class="m-note">Benchmark: €6,00 · &#8209;13%</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">ROAS Estimado *</div>
+        <div class="m-val mv-g">12,4×</div>
+        <div class="m-sub">ticket médio €65</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">Alcance / Impressões</div>
+        <div class="m-val">82K</div>
+        <div class="m-sub">268K impressões</div>
+      </div>
+    </div>
+    <div class="ach-section">
+      <div class="ach-title">&#127942; Resultados-chave</div>
+      <div class="ach-grid">
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text"><strong>235 leads</strong> em zona de alto CPM de Lisboa (Santos)</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text">CPL inicial de <strong>€2,65 em Maio</strong> — performance forte logo no arranque</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text">CPL médio de <strong>€5,24 — 13% abaixo</strong> do benchmark fitness (€6,00)</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text"><strong>268K impressões</strong> · <strong>1.721 cliques</strong> em 4 fases</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--amber)">&#9888;</span><span class="ach-text">Dip em Julho identificado e corrigido — reformulação da campanha na fase seguinte</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text">Receita estimada <strong>€15.275</strong> gerada com €1.230 investidos (ROAS 12,4×)</span></div>
+      </div>
+    </div>
+    <div class="videos">
+      <div class="vid-lbl">Criativos utilizados</div>
+      <div class="vid-row">
+        <div class="vid-item">
+          <video controls muted playsinline><source src="videos/alc-santos-1.mp4" type="video/mp4"></video>
+          <span class="vid-name">ALC Santos 1</span>
+        </div>
+        <div class="vid-item">
+          <video controls muted playsinline><source src="videos/alc-santos-2.mp4" type="video/mp4"></video>
+          <span class="vid-name">ALC Santos 2</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ALC LUZ -->
+  <div class="ccard ac-c">
+    <div class="ccard-hd">
+      <div class="ccard-title">&#127968; Academia ALC — Estádio da Luz</div>
+      <span class="badge b-amber">Zona Premium Lisboa</span>
+      <span class="badge b-green">14% abaixo benchmark fitness</span>
+    </div>
+    <p class="ccard-tag">3 dias grátis · Offsite Conversions · Estádio da Luz, Lisboa · 4 fases Mai–Dez 2024</p>
+    <div class="metrics">
+      <div class="metric">
+        <div class="m-lbl">Leads Gerados</div>
+        <div class="m-val mv-ac">277</div>
+        <div class="m-sub">4 fases</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">Investimento Total</div>
+        <div class="m-val">€1.438</div>
+        <div class="m-sub">maior invest. Academia</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">CPL Médio</div>
+        <div class="m-val mv-o">€5,19</div>
+        <div class="m-bar"><div class="m-fill" style="width:86%;background:var(--amber)"></div></div>
+        <div class="m-note">Benchmark: €6,00 · &#8209;14%</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">ROAS Estimado *</div>
+        <div class="m-val mv-g">12,5×</div>
+        <div class="m-sub">ticket médio €65</div>
+      </div>
+      <div class="metric">
+        <div class="m-lbl">Alcance / Impressões</div>
+        <div class="m-val">129K</div>
+        <div class="m-sub">403K impressões</div>
+      </div>
+    </div>
+    <div class="ach-section">
+      <div class="ach-title">&#127942; Resultados-chave</div>
+      <div class="ach-grid">
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text"><strong>277 leads</strong> em zona premium do Estádio da Luz · maior investimento do cluster (€1.438)</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text">CPL médio de <strong>€5,19 — 14% abaixo</strong> do benchmark fitness em zona premium (€6,00)</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text">Melhor mês: <strong>Junho a €4,69 CPL</strong> — abaixo de €5 em zona de CPM elevado</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text"><strong>403K impressões</strong> · <strong>2.758 cliques</strong> em 4 fases consecutivas</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--amber)">&#9888;</span><span class="ach-text">Dip em Julho identificado e corrigido — CPL estabilizou em €4,96 na fase seguinte</span></div>
+        <div class="ach-item"><span class="ach-ic" style="color:var(--green)">&#10003;</span><span class="ach-text">Receita estimada <strong>€18.005</strong> gerada com €1.438 investidos (ROAS 12,5×)</span></div>
+      </div>
+    </div>
+    <div class="videos">
+      <div class="vid-lbl">Criativos utilizados</div>
+      <div class="vid-row">
+        <div class="vid-item">
+          <video controls muted playsinline><source src="videos/alc-estadio-da-luz.mp4" type="video/mp4"></video>
+          <span class="vid-name">ALC Estádio da Luz</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="skills">
+  <h2>Competências Demonstradas</h2>
+  <div class="skills-sub">Skills aplicadas na gestão de campanhas Meta Ads · Jazzy &amp; Academia ALC · 2024</div>
+  <div class="skills-grid">
+    <div class="skill"><div class="skill-t">&#127919; Lead Generation</div><div class="skill-s">Meta Pixel · Offsite Conversions</div></div>
+    <div class="skill"><div class="skill-t">&#128200; Otimização de CPL</div><div class="skill-s">Análise contínua · Escalar &amp; pausar</div></div>
+    <div class="skill"><div class="skill-t">&#129513; Segmentação</div><div class="skill-s">Custom · Lookalike · Exclusões</div></div>
+    <div class="skill"><div class="skill-t">&#128291; Gestão de Budget</div><div class="skill-s">CBO · ABO · Scaling progressivo</div></div>
+    <div class="skill"><div class="skill-t">&#128640; Escalar Campanhas</div><div class="skill-s">9,5× mantendo CPL estável</div></div>
+    <div class="skill"><div class="skill-t">&#9878; A/B Testing</div><div class="skill-s">Criativos · Copy · Audiências</div></div>
+    <div class="skill"><div class="skill-t">&#128065; Freq. &amp; Saturação</div><div class="skill-s">Refresh criativo · Exclusões</div></div>
+    <div class="skill"><div class="skill-t">&#128203; Reporting</div><div class="skill-s">KPIs mensais · Benchmarks</div></div>
+    <div class="skill"><div class="skill-t">&#128101; Multi-cliente</div><div class="skill-s">2 clientes · 5 unidades · 2 nichos</div></div>
+    <div class="skill"><div class="skill-t">&#128736; Meta Business Suite</div><div class="skill-s">Ads Manager · Pixel · Events Mgr</div></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-wrap">
+  <p>Queres saber mais sobre o meu trabalho ou discutir um projeto?</p>
+  <a class="cta-btn" href="https://limalaismkt.wixsite.com/lais-lima/contacto" target="_blank" rel="noopener">Quero saber mais</a>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <span>Dados reais · Meta Ads Manager · Maio–Dezembro 2024 · Laís Lima</span>
+  <span class="footer-note">* ROAS estimado calculado como Leads × Ticket Médio ÷ Investimento (€55 por cliente Jazzy · €65 por cliente Academia ALC). Não inclui taxa de conversão lead→cliente. Dados partilhados com autorização para fins de portfólio — recorte de exemplo para salvaguardar a confidencialidade da empresa.</span>
+</div>
+
+</body>
+</html>
